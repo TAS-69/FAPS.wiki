@@ -9,15 +9,25 @@ people trip over, so this page goes through it.
 
 ## The short version
 
-1. Get **`skeleton.hkx`** from [XP32 Maximum Skeleton Special Extended (XPMSSE)](https://www.nexusmods.com/skyrimspecialedition/mods/1988),
-   the Special Edition one.
+1. Get **`skeleton.hkx`** from [XP32 Maximum Skeleton Special Extended (XPMSSE)](https://www.nexusmods.com/skyrimspecialedition/mods/1988).
+   It has to be the **Special Edition** one (XPMSSE), not the old Legendary Edition XP32.
 2. Put its **`character assets`** folder (the folder that holds `skeleton.hkx`) in the folder where you keep your Skyrim
    packs, for example `D:\Skyrim packs\character assets\skeleton.hkx`. Every pack inside that folder finds it.
-3. In game, **Play > Import animation** and pick the pack's scene file: `SLAnims\json\<name>.json` for SexLab, a file in
-   `SKSE\Plugins\OStim\scenes` for OStim, or a single `.hkx`.
+3. In game, open **Play** (numpad `*`), click **Import animation** and pick the pack's **scene file** (not its clips):
+
+   | Pack | Pick this file |
+   | --- | --- |
+   | SexLab (SLAL) | `SLAnims\json\<name>.json` |
+   | OStim NG | the files in `SKSE\Plugins\OStim\scenes` (hold **Ctrl** or **Shift** to pick several) |
+   | SexLab P+ | `SKSE\SexLab\Registry\Source\<name>.slsb.json` |
+   | A single clip | the `.hkx` itself |
 
 If Skyrim SE is installed with XPMSSE through Vortex (or by hand), F.A.P.S usually finds the skeleton there and step 2
 is not needed.
+
+**Where are my packs?** They are the SexLab and OStim packs you already use in Skyrim. With Mod Organizer 2, each one is
+in MO2's `mods` folder: right-click the mod in MO2 and choose **Open in Explorer**. With Vortex, look in Skyrim's `Data`
+folder, or import straight from the downloaded archive once it is unpacked.
 
 ## What you need
 
@@ -74,7 +84,8 @@ sits in `Data` where F.A.P.S could see it. Modpacks usually work the same way. K
 packs instead; it only has to be done once.
 
 1. **Get XPMSSE.**
-   - With Mod Organizer 2 you already have it: it is in MO2's `mods` folder, in XPMSSE's own folder.
+   - With Mod Organizer 2 you already have it: right-click **XP32 Maximum Skeleton Special Extended** in MO2's mod list
+     and choose **Open in Explorer**. It is a folder such as `C:\Modding\MO2\mods\XP32 Maximum Skeleton Special Extended\`.
    - Otherwise download it from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/1988) (a free account is
      enough; Skyrim does not need to be installed) and open the archive with 7-Zip.
 2. **Find the `character assets` folder** at `meshes\actors\character\character assets`, the one with `skeleton.hkx` in
@@ -99,7 +110,15 @@ packs instead; it only has to be done once.
    - **Per pack:** copy `character assets` into the pack's `meshes\actors\character` folder, so that it ends up at
      `<pack>\meshes\actors\character\character assets\skeleton.hkx`.
 
-Use the Special Edition skeleton: XP32's Legendary Edition skeleton is 32-bit and is refused like any LE file.
+Use the Special Edition skeleton (XPMSSE). The older XP32 for Legendary Edition is a separate download, and its skeleton
+is 32-bit, so it is refused like any LE file.
+
+To check you have it right, the file must end up at one of these, counting up from the pack:
+
+```
+<your packs folder>\character assets\skeleton.hkx
+<pack>\meshes\actors\character\character assets\skeleton.hkx
+```
 
 ## Step 2: import
 
@@ -121,6 +140,26 @@ without the skeleton from then on, so you can tidy those away.
 
 Please don't drop whole Skyrim packs into `bin64\FAPS\Drop animations here`. That folder imports every clip on its own
 (hundreds of them, for a big pack), and it cannot read SexLab or OStim scene files. Use **Import animation** for packs.
+
+## Lots of packs
+
+A big collection is quicker than it looks, because you import **scene files, not clips**: one SexLab pack's
+`SLAnims\json` file brings in every scene it lists in one go, however many hundred clips sit under `meshes`.
+
+1. Keep all your packs in one folder with `character assets` beside them (see [Step 1](#step-1-put-the-skeleton-where-faps-finds-it)),
+   so every pack finds the skeleton without copying it about.
+2. Import one pack at a time: its `SLAnims\json` file, or all of its OStim scene files at once (**Ctrl+A** in the file
+   picker selects every file in the folder).
+3. Read the import's note. It says how many scenes came in and what was left out, so a pack that did not come in is
+   easy to spot.
+
+Finding them again in Play:
+
+- Imports are listed by kind: **SexLab**, **OStim**, **SexLab P+** and **Skyrim HKX**, each with its count. Click a
+  list's name to fold it away.
+- **Search** filters every list as you type. Scenes keep the names their animators gave them, which usually start with
+  the animator's or the pack's name, so typing that finds a whole pack.
+- **Remove** takes out a pack you don't want (it moves to `bin64\FAPS\Removed`, so nothing is lost).
 
 ## What is not carried over yet
 
